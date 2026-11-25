@@ -15,7 +15,7 @@
 <header><div class="wrap nav">
 <a class="logo" href="#inicio" aria-label="Lynce, inicio"><img src="img/logo.png" alt="">Lynce</a>
 <nav aria-label="Principal"><ul id="menu">
-<li><a href="#quienes">Quiénes somos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#cliente">Empresa cliente</a></li><li><a href="#estructura">Estructura</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#analisis">Análisis</a></li><li><a href="#tobe">Proceso TO-BE</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="#fases">Fases</a></li></ul></nav>
+<li><a href="#quienes">Quiénes somos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#cliente">Empresa cliente</a></li><li><a href="#estructura">Estructura</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#analisis">Análisis</a></li><li><a href="#tobe">Proceso TO-BE</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="#fases">Fases</a></li><li><a href="#referencias">Referencias</a></li></ul></nav>
 <div class="nav-actions"><button class="ic" id="th" aria-label="Cambiar tema">◐</button><button class="ic" id="burger" aria-label="Abrir menú">☰</button></div>
 </div></header>
 
@@ -90,44 +90,33 @@
 <div class="node"><b>Compras</b><small>3 personas</small></div></div></div>
 <label class="sw"><input type="checkbox" id="hl"> Resaltar los departamentos que intervienen en el proceso</label>
 <div class="tw mt-24"><table><tr><th>Departamento</th><th>Funciones principales</th></tr>
-<tr><td>Comercial</td><td>Atiende clientes, recibe y registra los pedidos, negocia condiciones.</td></tr>
+<tr><td>Comercial</td><td>Atiende a los clientes, prepara ofertas y negocia condiciones y plazos.</td></tr>
 <tr><td>Laboratorio de calidad</td><td>Analiza y libera los lotes, emite certificados y documentación técnica.</td></tr>
 <tr><td>Logística y almacén</td><td>Controla el stock, prepara los pedidos y gestiona la expedición.</td></tr>
-<tr><td>Administración y finanzas</td><td>Factura, contabiliza, reclama y concilia los cobros.</td></tr>
+<tr><td>Administración y finanzas</td><td>Recibe y registra los pedidos (administración); factura, reclama y concilia los cobros (contabilidad).</td></tr>
 <tr><td>I+D, ingeniería, producción y compras</td><td>Fuera del alcance de este proyecto, pero deberán integrarse en el ERP más adelante.</td></tr></table></div>
 </div></section>
 
 <section id="proceso" class="alt"><div class="wrap">
-<h2>El proceso a mejorar: del pedido al cobro</h2>
+<h2>1. El proceso: del pedido al cobro</h2>
+<p class="lead">El proceso order-to-cash recorre todo el ciclo de venta de Servyeco: desde que un cliente pide un producto hasta que la factura está cobrada y conciliada. Pasa por cuatro departamentos y hoy se apoya en correo, teléfono, Excel y papel.</p>
 <div class="g2 mt-26">
-<div class="card"><h3>Objetivo y alcance</h3><dl class="mt-14"><dt>Objetivo</dt><dd>Pedidos sin errores y con trazabilidad de lotes.</dd><dt>Inicio</dt><dd>El cliente solicita producto.</dd><dt>Fin</dt><dd>Se cobra la factura y se concilia el pago.</dd><dt>Fuera de alcance</dt><dd>Fabricación, compras y explotación de depuradoras.</dd></dl></div>
-<div class="card"><h3>Preocupaciones de la dirección</h3><ul class="list"><li>Ver en tiempo real pedidos, stock y facturación.</li><li>Cumplir la normativa y superar auditorías de trazabilidad.</li><li>Crecer sin aumentar el personal administrativo.</li><li>Digitalizar y automatizar los procesos.</li></ul></div></div>
-
-<h3 class="sub">Actividades del proceso</h3><p class="mut">Pulsa cada actividad para ver quién participa, qué documentos usa y qué falla hoy.</p>
-<div class="flow" id="flow"></div><div id="sd" aria-live="polite"></div>
-
-<h3 class="sub">Problemas y consecuencias</h3>
-<div class="tw"><table><tr><th>Problema</th><th>Consecuencia</th></tr>
-<tr><td>Pedidos por correo, teléfono, WhatsApp o en persona</td><td>Pedidos perdidos o duplicados</td></tr>
-<tr><td>Stock y lotes en Excel, desactualizados</td><td>Roturas de stock y entregas incumplidas</td></tr>
-<tr><td>Laboratorio con conexión lenta con el pedido</td><td>Trazabilidad lenta ante auditorías</td></tr>
-<tr><td>Seguimiento de cobros manual</td><td>Impagos detectados tarde</td></tr></table></div>
-</div></section>
-
-<section id="analisis"><div class="wrap">
-<h2>2. Análisis del proceso</h2>
-<p class="lead">Analizamos el proceso order-to-cash de Servyeco paso a paso: quién interviene, qué entra y qué sale de cada actividad, dónde falla y qué mejoras proponemos.</p>
-<div class="g2 mt-32">
 <div class="card"><h3>Ficha del proceso</h3><dl class="mt-14">
-<dt>Proceso</dt><dd>Order-to-cash: desde la solicitud de producto del cliente hasta el cobro de la factura y la conciliación del pago.</dd>
+<dt>Objetivo</dt><dd>Pedidos sin errores y con trazabilidad de lotes.</dd>
 <dt>Inicio</dt><dd>El cliente solicita un producto.</dd>
 <dt>Fin</dt><dd>Se cobra la factura y se concilia el pago.</dd>
-<dt>Objetivo</dt><dd>Pedidos sin errores y con trazabilidad de lotes.</dd>
-<dt>Fuera de alcance</dt><dd>Fabricación, compras y explotación de depuradoras.</dd></dl></div>
-<div class="card"><h3>Participantes y punto de partida</h3><dl class="mt-14">
-<dt>Participantes</dt><dd>Cliente, administración, almacén, laboratorio, contabilidad y dirección (rol de supervisión).</dd>
-<dt>Punto de partida</dt><dd>Contabilidad básica, muchos datos recogidos a mano y descoordinación entre departamentos.</dd>
-<dt>Puntos de decisión</dt><dd>«¿Hay stock?» (paso 5) y la validación del lote (paso 6), donde los datos poco fiables comprometen el resultado.</dd></dl></div></div>
+<dt>Fuera de alcance</dt><dd>Fabricación, compras y explotación de depuradoras.</dd>
+<dt>Punto de partida</dt><dd>Contabilidad básica, muchos datos recogidos a mano y descoordinación entre departamentos.</dd></dl></div>
+<div class="card"><h3>Participantes</h3><dl class="mt-14">
+<dt>Cliente</dt><dd>Industria o administración pública que solicita el producto.</dd>
+<dt>Administración</dt><dd>Recibe y registra los pedidos (departamento de Administración y finanzas).</dd>
+<dt>Almacén</dt><dd>Controla stock y lotes, prepara y expide (Logística y almacén).</dd>
+<dt>Laboratorio</dt><dd>Verifica y libera los lotes (Laboratorio de calidad).</dd>
+<dt>Contabilidad</dt><dd>Factura, sigue el cobro y concilia (Administración y finanzas).</dd>
+<dt>Dirección</dt><dd>Supervisa el proceso; no ejecuta tareas.</dd></dl></div></div>
+<div class="g2 mt-16">
+<div class="card"><h3>Puntos de decisión</h3><ul class="list"><li><b>¿Hay stock?</b> (paso 5): si no hay, se avisa al cliente y se replanifica.</li></ul><p class="mut mt-12">Además, en el paso 6 el laboratorio valora el lote antes de expedirlo. En ambos casos el resultado depende de datos que hoy son poco fiables.</p></div>
+<div class="card"><h3>Preocupaciones de la dirección</h3><ul class="list"><li>Ver en tiempo real pedidos, stock y facturación.</li><li>Cumplir la normativa y superar auditorías de trazabilidad.</li><li>Crecer sin aumentar el personal administrativo.</li><li>Digitalizar y automatizar los procesos.</li></ul></div></div>
 
 <h3 class="sub">Pasos, participantes, entradas y salidas</h3>
 <div class="tw"><table><tr><th class="id">#</th><th>Paso</th><th>Participante</th><th>Entrada</th><th>Salida</th></tr>
@@ -142,6 +131,13 @@
 <tr><td class="id">9</td><td>Seguimiento del cobro</td><td>Contabilidad</td><td>Factura</td><td>Estado de pago, reclamaciones</td></tr>
 <tr><td class="id">10</td><td>Cobro y conciliación</td><td>Contabilidad</td><td>Pago del cliente</td><td>Pago conciliado (fin del proceso)</td></tr></table></div>
 
+<h3 class="sub">Detalle de cada paso</h3><p class="mut">Pulsa cada paso para ver quién participa, qué documentos y herramientas usa y qué falla hoy.</p>
+<div class="flow" id="flow"></div><div id="sd" aria-live="polite"></div>
+</div></section>
+
+<section id="analisis"><div class="wrap">
+<h2>2. Análisis del proceso</h2>
+<p class="lead">Analizamos cada paso del proceso descrito en el apartado 1: cómo se hace hoy, dónde falla, qué insatisfacción genera y qué mejoras proponemos.</p>
 <h3 class="sub">2.1. Modelo AS-IS</h3>
 <p class="mut">Proceso actual modelado en BPMN 2.0 con Camunda Modeler, en carriles por participante. Los círculos rojos numerados señalan los pasos donde se han detectado problemas (apartado 2.2). Arrastra para desplazarte y usa la rueda del ratón para hacer zoom.</p>
 <div class="tw diagram mt-16"><div id="asis" data-src="bpmn/asis.bpmn" data-label="Diagrama de carriles del proceso actual (AS-IS) de Servyeco, con los problemas P1 a P7 marcados"></div></div>
@@ -222,27 +218,68 @@
 </div></section>
 
 <section id="requisitos"><div class="wrap">
-<h2>Requisitos</h2>
-<p class="lead">A partir de los problemas (P) y las mejoras (M) identificamos los requisitos que debe cumplir el ERP. La prioridad sigue el método MoSCoW: Must (imprescindible), Should (importante) y Could (deseable).</p>
-<div class="filters" id="rf" role="group" aria-label="Filtrar requisitos"><button data-f="" aria-pressed="true">Todos</button><button data-f="RF" aria-pressed="false">Funcionales</button><button data-f="RNF" aria-pressed="false">No funcionales</button></div>
-<div class="tw"><table id="rt"></table></div>
-<h3 class="sub">Trazabilidad: mejoras y requisitos</h3>
-<p class="mut">Qué requisitos dan soporte a cada mejora propuesta.</p>
+<h2>4. Requisitos del ERP: historias de usuario</h2>
+<p class="lead">Revisando el modelo TO-BE, cada tarea que debe ejecutarse con el ERP (tareas de usuario, de servicio y de envío) se traduce en una o varias historias de usuario con el formato <i>«Como [perfil], quiero [objetivo], para [beneficio]»</i>. Estas historias son los requisitos funcionales que usaremos para seleccionar el ERP.</p>
+<div class="g3 mt-26">
+<div class="card"><h4>1. Perfiles</h4><p>Cliente, administración, almacén, laboratorio de calidad, contabilidad y dirección: los carriles del modelo TO-BE.</p></div>
+<div class="card"><h4>2. Necesidad</h4><p>Qué quiere conseguir cada perfil en su tarea, sin describir pantallas ni funciones concretas.</p></div>
+<div class="card"><h4>3. Propósito</h4><p>El beneficio que obtiene y el problema (P) que resuelve, con un criterio de aceptación para comprobarlo.</p></div></div>
+
+<h3 class="sub">Historias de usuario</h3>
+<p class="mut">Las historias marcadas como <span class="badge b-dif">Diferencial</span> describen funciones que no ofrecen los ERP genéricos de serie y que pesarán más en la selección. Prioridad según MoSCoW: Must (imprescindible), Should (importante) y Could (deseable).</p>
+<div class="filters" id="hf" role="group" aria-label="Filtrar historias de usuario"><button data-f="" aria-pressed="true">Todas</button><button data-f="dif" aria-pressed="false">Diferenciales</button><button data-f="user" aria-pressed="false">Tareas de usuario</button><button data-f="auto" aria-pressed="false">Tareas de servicio / envío</button><button data-f="sup" aria-pressed="false">Supervisión</button></div>
+<div class="tw"><table id="ht"></table></div>
+
+<h3 class="sub">Por qué son diferenciales</h3>
+<p class="mut">Cualquier ERP cubre pedidos, stock, facturación y cobros. Lo que hace especial a Servyeco es fabricar y vender productos químicos por lotes con control de calidad, a clientes industriales y a la administración pública.</p>
+<div class="tw mt-16"><table id="hd"></table></div>
+
+<h3 class="sub">Datos diferenciales del proceso</h3>
+<p class="mut">Datos que necesita el proceso mejorado y que no forman parte de los datos básicos que incluye cualquier ERP (clientes, artículos, cantidades, precios, facturas). El ERP elegido debe poder guardarlos como condición necesaria. Los ejemplos son ilustrativos.</p>
+<div class="tw mt-16"><table><tr><th>Entidad</th><th>Dato</th><th>Descripción</th><th>Ejemplo</th><th>Tarea TO-BE</th><th>Historias</th></tr><tr><td>Lote</td><td><b>Número de lote</b></td><td>Identificador único de cada lote fabricado, que se lee por código de barras.</td><td class="mut">BW-2611-034</td><td>T_Stock, T_Lote, T_Expide</td><td>HU05, HU06, HU11</td></tr><tr><td>Lote</td><td><b>Estado de calidad</b></td><td>Situación del lote: en cuarentena, liberado o bloqueado. Solo los lotes liberados cuentan como stock disponible.</td><td class="mut">Liberado</td><td>T_Stock, T_Lote</td><td>HU05, HU08</td></tr><tr><td>Lote</td><td><b>Fechas de fabricación y caducidad</b></td><td>Para reservar primero el lote que caduca antes y no servir producto caducado.</td><td class="mut">Fab. 03/11/2026 · Cad. 03/05/2027</td><td>T_Stock</td><td>HU06</td></tr><tr><td>Producto</td><td><b>Especificaciones de calidad</b></td><td>Parámetros que debe cumplir cada producto, con su valor mínimo y máximo.</td><td class="mut">pH 3,5–4,5; densidad 1,10–1,20 g/cm³</td><td>T_Lote</td><td>HU08</td></tr><tr><td>Calidad</td><td><b>Resultados analíticos</b></td><td>Valores medidos en el laboratorio para cada parámetro del lote, con fecha y técnico.</td><td class="mut">pH 4,1 · 12/11/2026 · técnico 2</td><td>T_Lote</td><td>HU08, HU09</td></tr><tr><td>Calidad</td><td><b>Certificado de análisis</b></td><td>Documento generado a partir de los resultados, vinculado al lote y a los pedidos servidos con él.</td><td class="mut">CA-BW-2611-034.pdf</td><td>T_Lote, T_Expide</td><td>HU09, HU10</td></tr><tr><td>Pedido</td><td><b>Lote asignado por línea</b></td><td>Qué lote concreto se sirve en cada línea de pedido y de albarán; es la base de la trazabilidad.</td><td class="mut">Línea 1 → BW-2611-034 (500 kg)</td><td>T_Stock, T_Expide</td><td>HU06, HU10, HU11</td></tr><tr><td>Cliente</td><td><b>Vida útil mínima exigida</b></td><td>Meses de caducidad restantes que exige el cliente al recibir el producto.</td><td class="mut">6 meses</td><td>T_Stock</td><td>HU06</td></tr><tr><td>Producto</td><td><b>Ficha de datos de seguridad (FDS)</b></td><td>Versión vigente de la FDS de cada producto, obligatoria por REACH.</td><td class="mut">FDS v4 · 01/2026</td><td>T_Expide</td><td>HU12</td></tr><tr><td>Producto</td><td><b>Clasificación CLP</b></td><td>Pictogramas, palabra de advertencia e indicaciones de peligro para el etiquetado.</td><td class="mut">GHS05 · «Peligro» · H314</td><td>T_Expide</td><td>HU12</td></tr><tr><td>Producto</td><td><b>Datos ADR de transporte</b></td><td>Número ONU, clase de peligro y grupo de embalaje para transportar mercancías peligrosas.</td><td class="mut">UN 1760 · clase 8 · GE III</td><td>T_Expide</td><td>HU12</td></tr><tr><td>Cliente público</td><td><b>Códigos DIR3</b></td><td>Oficina contable, órgano gestor y unidad tramitadora que exige FACe en cada factura.</td><td class="mut">L01120402 (×3)</td><td>T_Registra, T_Factura</td><td>HU04, HU14</td></tr><tr><td>Cliente público</td><td><b>Expediente de contratación</b></td><td>Número de contrato o expediente al que se imputa el pedido.</td><td class="mut">EXP-2026/0153</td><td>T_Registra</td><td>HU04</td></tr><tr><td>Factura</td><td><b>Estado en FACe</b></td><td>Situación de la factura electrónica en la administración.</td><td class="mut">Registrada · Conformada · Pagada</td><td>T_Factura</td><td>HU14</td></tr></table></div>
+
+<h3 class="sub">Requisitos no funcionales</h3>
+<p class="mut">Condiciones que debe cumplir el ERP en su conjunto y que no encajan como historia de un perfil concreto.</p>
+<div class="tw mt-16"><table id="rt"></table></div>
+
+<h3 class="sub">Trazabilidad: mejoras e historias</h3>
+<p class="mut">Qué historias de usuario dan soporte a cada mejora propuesta.</p>
 <div class="tw mt-16"><table id="rm"></table></div>
 </div></section>
 
 <section id="fases" class="alt"><div class="wrap">
-<h2>Hoja de ruta del proyecto</h2><p class="lead">Esta web crecerá con cada entrega. Estado actual: situación actual, análisis, proceso mejorado y requisitos completados; el siguiente paso es la selección del ERP.</p>
+<h2>Hoja de ruta del proyecto</h2><p class="lead">Esta web crecerá con cada entrega. Estado actual: situación actual, análisis del proceso, proceso mejorado y requisitos completados; el siguiente paso es la selección del ERP.</p>
 <div class="road mt-28">
-<div class="rd done"><h4>1. Situación actual</h4><p class="mut">Empresa cliente, proceso order-to-cash y análisis AS-IS.</p></div>
-<div class="rd done"><h4>2. Requisitos</h4><p class="mut">Requisitos funcionales y no funcionales.</p></div>
-<div class="rd"><h4>3. Selección del ERP</h4><p class="mut">Próximamente</p></div>
-<div class="rd done"><h4>4. Proceso mejorado</h4><p class="mut">Modelo TO-BE con las mejoras M1–M10.</p></div>
+<div class="rd done"><h4>1. Situación actual</h4><p class="mut">Empresa cliente, estructura y proceso order-to-cash.</p></div>
+<div class="rd done"><h4>2. Análisis y mejora</h4><p class="mut">Modelo AS-IS, problemas P1–P7, mejoras M1–M10 y modelo TO-BE.</p></div>
+<div class="rd done"><h4>3. Requisitos del ERP</h4><p class="mut">Historias de usuario, datos diferenciales y requisitos no funcionales.</p></div>
+<div class="rd"><h4>4. Selección del ERP</h4><p class="mut">Próximamente</p></div>
 <div class="rd"><h4>5. Implantación</h4><p class="mut">Próximamente</p></div></div>
+</div></section>
+
+<section id="referencias"><div class="wrap">
+<h2>Referencias y enlaces de interés</h2>
+<p class="lead">Fuentes consultadas para el análisis, el modelado y la definición de requisitos.</p>
+<div class="g2 mt-26">
+<div class="card"><h3>Mejora de procesos y BPMN</h3><ul class="list refs">
+<li>Tallyfy (2020). <a href="https://tallyfy.com/business-process-improvement-ideas/" target="_blank" rel="noopener noreferrer">8 Practical Business Process Improvement Ideas</a>. Categorías de mejora del apartado 2.3.</li>
+<li>OMG (2023). <a href="https://www.omg.org/spec/BPMN/2.0" target="_blank" rel="noopener noreferrer">Business Process Model and Notation (BPMN) 2.0</a>. Especificación de la notación.</li>
+<li>Bizagi (s. f.). <a href="https://help.bizagi.com/platform/es/index.html?best-practices-in-process-mode.htm" target="_blank" rel="noopener noreferrer">Mejores prácticas en modelado de procesos</a>.</li>
+<li><a href="https://docs.camunda.io/docs/components/modeler/web-modeler/" target="_blank" rel="noopener noreferrer">Camunda Web Modeler</a> y <a href="https://demo.bpmn.io/" target="_blank" rel="noopener noreferrer">bpmn.io</a>: herramientas usadas para los modelos AS-IS y TO-BE.</li></ul></div>
+<div class="card"><h3>Historias de usuario</h3><ul class="list refs">
+<li>Atlassian (s. f.). <a href="https://www.atlassian.com/es/agile/project-management/user-stories" target="_blank" rel="noopener noreferrer">Historias de usuario</a>.</li>
+<li>Asana (2024). <a href="https://asana.com/es/resources/user-stories" target="_blank" rel="noopener noreferrer">Historias de usuario: 3 ejemplos para generar valor para el usuario</a>.</li>
+<li>Scrum Manager (s. f.). <a href="https://www.scrummanager.com/files/scrum_manager_historias_usuario.pdf" target="_blank" rel="noopener noreferrer">Historias de usuario</a> (PDF).</li></ul></div>
+<div class="card"><h3>Empresa cliente</h3><ul class="list refs">
+<li><a href="https://www.servyeco.com/" target="_blank" rel="noopener noreferrer">Servyeco</a>: web corporativa, productos y proyectos de I+D+i.</li></ul></div>
+<div class="card"><h3>Normativa relacionada con los requisitos</h3><ul class="list refs">
+<li><a href="https://echa.europa.eu/es/regulations/reach/understanding-reach" target="_blank" rel="noopener noreferrer">REACH</a> y <a href="https://echa.europa.eu/es/regulations/clp/understanding-clp" target="_blank" rel="noopener noreferrer">CLP</a> (ECHA): registro, fichas de seguridad y etiquetado de sustancias químicas.</li>
+<li><a href="https://unece.org/about-adr" target="_blank" rel="noopener noreferrer">ADR</a> (UNECE): transporte de mercancías peligrosas por carretera.</li>
+<li><a href="https://face.gob.es/" target="_blank" rel="noopener noreferrer">FACe</a>: punto general de entrada de facturas electrónicas de la Administración General del Estado.</li></ul></div></div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="logo logo--sm" href="#inicio"><img src="img/logo.png" alt="">Lynce</a><span>Proyecto académico · EI1046/MT1046 Sistemas de Información Integrados · Universitat Jaume I · Curso 2026/2027</span></div></footer>
+<footer><div class="wrap"><a class="logo logo--sm" href="#inicio"><img src="img/logo.png" alt="">Lynce</a><span>Proyecto académico · EI1046/MT1046 Sistemas de Información Integrados · Universitat Jaume I · Curso 2026/2027</span><a class="ver" href="v0/">Ver versión anterior (V0)</a></div></footer>
 
 <script src="https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"></script>
 <script src="js/main.js"></script>
