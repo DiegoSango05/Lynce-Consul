@@ -34,7 +34,7 @@ dd{margin:0;color:var(--mut)}
 .row .node::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:22px;background:var(--line)}
 .sw{display:flex;align-items:center;gap:8px;margin-top:20px;font-weight:500}
 /* proceso */
-.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}
 @media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
 .st{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--line);border-radius:12px;padding:14px;text-align:left;cursor:pointer;color:var(--fg);font:inherit;font-size:.95rem}
 .st.on{border-top-color:var(--teal);box-shadow:0 8px 24px -14px rgba(27,64,96,.6)}
@@ -108,6 +108,9 @@ td.id,th.id{white-space:nowrap;font-weight:700}
 .tw.diagram:has(.bpmn){overflow:hidden}
 .legend .dl{margin-left:auto;font-weight:600}
 @media(max-width:700px){.bpmn,#tobe-d.bpmn{height:420px}}
+.b-dif{color:var(--on);background:var(--c3);border-color:var(--c3);margin-top:4px}
+.hu-ac{font-size:.88rem;margin-top:6px}
+.refs li{margin-top:8px}
 /* selección del ERP y GAP */
 .b-conf{color:var(--teal)}
 .b-ejec{color:var(--amber)}
