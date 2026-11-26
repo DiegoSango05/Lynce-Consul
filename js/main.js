@@ -1,7 +1,11 @@
 const $=s=>document.querySelector(s);
 $('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=getComputedStyle(r).colorScheme==='dark'?'light':'dark'};
-$('#burger').onclick=()=>$('#menu').classList.toggle('open');
-document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+/* menú recogido */
+const mn=$('#menu'),bg=$('#burger'),menu=o=>{mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');bg.textContent=o?'✕':'☰'};
+bg.onclick=e=>{e.stopPropagation();menu(!mn.classList.contains('open'))};
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>menu(false));
+document.addEventListener('click',e=>{if(!mn.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open')){menu(false);bg.focus()}});
 $('#hl').onchange=e=>$('#org').classList.toggle('hl',e.target.checked);
 /* EQUIPO: sustituye estos datos por los de los integrantes reales */
 const T=[
@@ -112,3 +116,38 @@ R.filter(r=>!f||r[0].replace(/\d+/,'')===f).map(r=>`<tr><td class="id">${r[0]}</
 document.querySelectorAll('#rf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rf button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)});draw('');
 const MD=["Canal único de pedidos","Registro único del pedido","Inventario de lotes en tiempo real","Validación de calidad asociada al lote","Notificaciones y albarán digital","Facturación automática","Vencimientos, recordatorios y conciliación","Trazabilidad cliente–pedido–lote","Visibilidad en tiempo real","Circuito con responsables y plazos"];
 $('#rm').innerHTML='<tr><th class="id">Mejora</th><th>Descripción</th><th>Requisitos</th></tr>'+MD.map((d,i)=>{const m='M'+(i+1);return`<tr><td class="id">${m}</td><td>${d}</td><td>${R.filter(r=>r[3].split(', ').includes(m)).map(r=>r[0]).join(', ')}</td></tr>`}).join('');
+/* SELECCIÓN DEL ERP: matriz ponderada (puntuación [Ms BC, Odoo]) */
+const W={Must:3,Should:2,Could:1},SC={RF01:[1,3],RF02:[3,3],RF03:[1,2],RF04:[3,3],RF05:[2,3],RF06:[2,2],RF07:[3,3],RF08:[2,3],RF09:[2,2],RF10:[3,2],RF11:[2,2],RF12:[3,3],RF13:[2,2],RF14:[2,3],RF15:[2,2],RNF01:[3,3],RNF02:[3,3],RNF03:[3,2],RNF04:[1,1],RNF05:[3,3],RNF06:[2,3],RNF07:[3,3],RNF08:[3,3]};
+let tb=0,to=0,tw=0;
+$('#mx').innerHTML='<tr><th class="id">ID</th><th>Requisito</th><th>Prioridad</th><th>Peso</th><th>Ms BC</th><th>BC pond.</th><th>Odoo</th><th>Odoo pond.</th></tr>'+R.map(r=>{const w=W[r[2]],[b,o]=SC[r[0]];tb+=w*b;to+=w*o;tw+=w;
+const c=(x,y)=>x>y?' class="win"':'';return`<tr><td class="id">${r[0]}</td><td>${r[1]}</td><td>${bd(r[2])}</td><td>${w}</td><td${c(b,o)}>${b}</td><td${c(b,o)}>${w*b}</td><td${c(o,b)}>${o}</td><td${c(o,b)}>${w*o}</td></tr>`}).join('')+
+`<tr class="tot"><td colspan="3">Total (máximo ${tw*3})</td><td>${tw}</td><td></td><td>${tb} · ${(tb/tw/3*100).toFixed(1).replace('.',',')} %</td><td></td><td>${to} · ${(to/tw/3*100).toFixed(1).replace('.',',')} %</td></tr>`;
+/* GAP ANÁLISIS sobre Odoo: [id, datos necesarios, soporte, dónde, tipo, propuesta] */
+const G=[
+["RF01","Cliente, contacto, producto, cantidad, UdM, fecha deseada, dirección de entrega, ref. del cliente","Sí","Sitio web › Comercio electrónico B2B; Portal; Ventas › Presupuestos","conf","Portal para los clientes habituales, tienda solo para usuarios registrados con lista de precios por cliente y campos obligatorios. WhatsApp y teléfono: alternativa A1."],
+["RF02","Nº de pedido, estado, líneas, condiciones de pago, comercial","Sí","Ventas › Pedidos","conf","Secuencia SO/AAAA/nnnn y bloqueo de los pedidos confirmados."],
+["RF03","Cliente, producto, cantidad, fecha, ref. del cliente; ventana de 48 h","Parcial","Ajustes › Técnico › Automatizaciones","ejec","Al confirmar, si hay un pedido igual del cliente en 48 h: aviso en el chatter y actividad de revisión para Administración."],
+["RF04","Producto con seguimiento por lote, nº de lote, ubicación, cantidad, caducidad","Sí","Inventario › Ajustes › Lotes, Fechas de caducidad, Ubicaciones","conf","Seguimiento por lote en todos los productos químicos; ubicaciones de stock, cuarentena y expediciones."],
+["RF05","Stock por lote y estado, caducidad, cantidad reservada","Sí","Inventario › Categorías (FEFO); Ajustes › Reserva","conf","Reserva al confirmar y FEFO; solo cuentan como disponibles los lotes de la ubicación de stock liberado."],
+["RF06","Estado del lote, resultado del análisis, fecha y analista, certificado PDF","Parcial","Calidad › Puntos de control; Inventario › Lotes","dev","Control de calidad pasa / falla + campos Estado y Certificado en el lote (Studio) + traslado automático. Desarrollo menor: impedir que se expida un lote no liberado."],
+["RF07","Lote ↔ albarán ↔ pedido ↔ cliente ↔ factura","Sí","Inventario › Informes › Trazabilidad","conf","Informe de trazabilidad estándar, exportable para las auditorías."],
+["RF08","Albarán (nº, lotes, cantidades, transportista) y usuarios a avisar","Sí","Inventario › Entregas; Automatizaciones","ejec","Albarán con lote y caducidad; al validar: actividad «Facturar» para Contabilidad y mensaje a Comercial."],
+["RF09","Correo del contacto, fecha comprometida, nueva fecha, nº de seguimiento","Parcial","Ventas › Plantillas de correo; Automatizaciones","ejec","La confirmación y la expedición son estándar; automatización del aviso de retraso con la nueva fecha."],
+["RF10","Cantidades entregadas, precios, impuestos, condiciones de pago","Parcial","Ventas › Política de facturación; Acciones programadas","ejec","Facturación por cantidades entregadas y acción que crea y valida la factura al validar el albarán."],
+["RF11","NIF, códigos DIR3, certificado digital, Facturae 3.2.x","Parcial","Contabilidad › Localización española","ejec","Facturae estándar + módulo OCA de FACe. Si no se aprueba: alternativa A2."],
+["RF12","Vencimiento, condiciones de pago, niveles, saldo vencido","Sí","Contabilidad › Niveles de seguimiento","conf","Niveles −7, 0, +3, +15 y +30 días."],
+["RF13","Extracto Norma 43, IBAN, reglas de conciliación","Parcial","Contabilidad › Banco; Modelos de conciliación","ejec","Sincronización bancaria o módulo OCA de la Norma 43, con modelos por importe y referencia."],
+["RF14","Pedidos abiertos, stock por lote, facturación, saldo vencido, plazo de cobro","Sí","Tableros","conf","Tablero «Dirección» con los 4 indicadores del TO-BE."],
+["RF15","Responsable y plazo por paso, fecha límite, escalado","Parcial","Actividades; Automatizaciones","ejec","Tipos de actividad con plazo y aviso al superior cuando vencen."],
+["RNF01","—","Sí","Plataforma","conf","Una sola base de datos para Ventas, Inventario, Calidad y Contabilidad."],
+["RNF02","Tiempo de respuesta","Sí","Odoo.sh","conf","Dimensionar los workers y validar en las pruebas (alternativa A3)."],
+["RNF03","Usuario, fecha, campo, valor anterior y nuevo","Parcial","Usuarios y grupos; OCA auditlog","ejec","Grupos por departamento y reglas de auditoría en lotes, pedidos, facturas y contactos."],
+["RNF04","Ficha SDS por versión, pictogramas CLP, nº ONU, clase ADR, frases H/P","Parcial","Documentos; Productos; Informes","dev","SDS en Documentos, campos ADR con Studio y plantilla QWeb a medida para la etiqueta CLP."],
+["RNF05","Volumen de pedidos","Sí","Plataforma","conf","Automatizar la facturación y el cobro para que el volumen no dependa del personal."],
+["RNF06","Código de barras GS1-128 con lote y caducidad","Sí","Inventario › Código de barras; app Barcode","conf","Nomenclatura GS1, lectores o móviles y etiqueta de lote."],
+["RNF07","Política de copias","Sí","Odoo.sh › Copias de seguridad","conf","Copias diarias y una exportación semanal propia."],
+["RNF08","Clientes, productos, lotes, stock por ubicación, saldos pendientes","Sí","Importar registros (CSV/Excel)","conf","Plantillas por entidad, carga de prueba en staging y carga final con el inventario cerrado."]];
+const GT={conf:"Configuración básica",ejec:"Cambio en la ejecución",dev:"Desarrollo a medida"};
+const gdraw=f=>{$('#gt').innerHTML='<tr><th class="id">ID</th><th>Datos necesarios</th><th>¿Lo soporta?</th><th>Dónde (app › menú)</th><th>Adaptación</th><th>Propuesta</th></tr>'+
+G.filter(g=>!f||g[4]===f).map(g=>`<tr><td class="id">${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td><td><span class="badge b-${g[4]}">${GT[g[4]]}</span></td><td>${g[5]}</td></tr>`).join('')};
+document.querySelectorAll('#gf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#gf button').forEach(x=>x.setAttribute('aria-pressed',x===b));gdraw(b.dataset.f)});gdraw('');

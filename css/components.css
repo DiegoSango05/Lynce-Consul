@@ -108,3 +108,11 @@ td.id,th.id{white-space:nowrap;font-weight:700}
 .tw.diagram:has(.bpmn){overflow:hidden}
 .legend .dl{margin-left:auto;font-weight:600}
 @media(max-width:700px){.bpmn,#tobe-d.bpmn{height:420px}}
+/* selección del ERP y GAP */
+.b-conf{color:var(--teal)}
+.b-ejec{color:var(--amber)}
+.b-dev{color:var(--red)}
+.kpi p .badge{display:block;width:max-content;margin-bottom:6px}
+.verdict{border-left:5px solid var(--teal)}
+tr.tot td{background:var(--soft);font-weight:600}
+td.win{font-weight:700;color:var(--teal)}

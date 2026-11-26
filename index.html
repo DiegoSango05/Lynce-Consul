@@ -15,8 +15,8 @@
 <header><div class="wrap nav">
 <a class="logo" href="#inicio" aria-label="Lynce, inicio"><img src="img/logo.png" alt="">Lynce</a>
 <nav aria-label="Principal"><ul id="menu">
-<li><a href="#quienes">Quiénes somos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#cliente">Empresa cliente</a></li><li><a href="#estructura">Estructura</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#analisis">Análisis</a></li><li><a href="#tobe">Proceso TO-BE</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="#fases">Fases</a></li></ul></nav>
-<div class="nav-actions"><button class="ic" id="th" aria-label="Cambiar tema">◐</button><button class="ic" id="burger" aria-label="Abrir menú">☰</button></div>
+<li><a href="#quienes">Quiénes somos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#cliente">Empresa cliente</a></li><li><a href="#estructura">Estructura</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#analisis">Análisis</a></li><li><a href="#tobe">Proceso TO-BE</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="#seleccion">Selección ERP</a></li><li><a href="#gap">GAP</a></li><li><a href="#param">Parametrización</a></li><li><a href="#fases">Fases</a></li></ul></nav>
+<div class="nav-actions"><button class="ic" id="th" aria-label="Cambiar tema">◐</button><button class="ic" id="burger" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false">☰</button></div>
 </div></header>
 
 <main id="inicio">
@@ -231,12 +231,123 @@
 <div class="tw mt-16"><table id="rm"></table></div>
 </div></section>
 
-<section id="fases" class="alt"><div class="wrap">
-<h2>Hoja de ruta del proyecto</h2><p class="lead">Esta web crecerá con cada entrega. Estado actual: situación actual, análisis, proceso mejorado y requisitos completados; el siguiente paso es la selección del ERP.</p>
+<section id="seleccion" class="alt"><div class="wrap">
+<h2>4. Selección del ERP</h2>
+<p class="lead">Comparamos Microsoft Dynamics 365 Business Central (Ms BC) y Odoo frente al proceso order-to-cash de Servyeco y sus requisitos. Para ello redactamos una RFP, simulamos las respuestas de los dos implantadores y las valoramos con dos matrices ponderadas.</p>
+<div class="g4 mt-28">
+<div class="card kpi"><b>86,1 %</b><p><strong>Odoo</strong>: cumplimiento ponderado de los requisitos (155/180).</p></div>
+<div class="card kpi"><b>79,4 %</b><p><strong>Ms BC</strong>: cumplimiento ponderado de los requisitos (143/180).</p></div>
+<div class="card kpi"><b>4,32 / 5</b><p><strong>Odoo</strong>: criterios generales (funcionales, técnicos, económicos y proveedor).</p></div>
+<div class="card kpi"><b>3,91 / 5</b><p><strong>Ms BC</strong>: criterios generales.</p></div></div>
+<div class="card verdict mt-24"><h3>Recomendación de Lynce: Odoo Enterprise (plan Custom, en Odoo.sh)</h3><p>Es la opción que mejor cubre las mejoras clave del TO-BE (portal de pedidos, reserva FEFO, notificaciones, tableros y escaneo en almacén), con un coste total menor y la posibilidad de ampliar después a fabricación, compras y calidad en la misma plataforma.</p></div>
+
+<h3 class="sub">Proceso de selección</h3>
+<div class="g3">
+<div class="card"><h4>1. RFP de Lynce</h4><p>Empresa, alcance, calendario, códigos de respuesta (E · C · X · D · N), los 23 requisitos MoSCoW, información del proveedor y propuesta económica a 3 años.</p></div>
+<div class="card"><h4>2. Respuestas de los implantadores</h4><p>Una hoja por producto, requisito a requisito: código de cumplimiento, módulo que lo cubre y comentario del partner de Ms BC y del de Odoo.</p></div>
+<div class="card"><h4>3. Evaluación</h4><p>Matriz ponderada de requisitos, matriz de criterios generales del tema 5 y selección justificada.</p></div></div>
+
+<h3 class="sub">Matriz de valoración de los requisitos</h3>
+<p class="mut">Peso por prioridad: Must = 3 · Should = 2 · Could = 1. Puntuación: 3 estándar · 2 configuración o extensión existente · 1 desarrollo a medida · 0 no soportado. Valor ponderado = peso × puntuación. Se resalta el producto que puntúa más alto en cada requisito.</p>
+<div class="tw mt-16"><table id="mx"></table></div>
+<div class="g2 mt-24">
+<div class="card"><h4>Dónde gana Odoo</h4><ul class="list"><li>Portal de clientes estándar para el canal único de pedidos (RF01 → P1).</li><li>Reserva automática del lote con FEFO (RF05 → P3).</li><li>Notificaciones con chatter y actividades (RF08 → P5).</li><li>Tableros en tiempo real sin licencias extra (RF14 → M9).</li><li>App de código de barras en el almacén (RNF06).</li></ul></div>
+<div class="card"><h4>Dónde gana Ms BC</h4><ul class="list"><li>«Enviar y facturar» en un único registro (RF10).</li><li>Registro de auditoría de cambios estándar (RNF03).</li></ul><h4 class="mt-16">Empate</h4><ul class="list"><li>Ninguno de los dos cubre de forma estándar el etiquetado CLP/ADR (RNF04): en los dos hace falta un desarrollo.</li></ul></div></div>
+
+<h3 class="sub">Matriz de criterios generales</h3>
+<p class="mut">Tres criterios de cada tipo definido en el tema 5. Puntuación de 1 (muy mala) a 5 (excelente).</p>
+<div class="tw mt-16"><table>
+<tr><th>Tipo</th><th>Criterio</th><th>Peso</th><th>Ms BC</th><th>Odoo</th><th>Justificación</th></tr>
+<tr><td rowspan="3"><span class="cat1">Funcional</span></td><td>Adecuación al proceso order-to-cash</td><td>15 %</td><td>4</td><td><b>4,5</b></td><td>79 % frente a 86 % en la matriz de requisitos.</td></tr>
+<tr><td>Localización española (PGC, SII, VeriFactu, Facturae)</td><td>10 %</td><td>4</td><td>4</td><td>Los dos cumplen; FACe necesita una extensión en los dos.</td></tr>
+<tr><td>Cobertura de las fases futuras (fabricación, compras, I+D, calidad)</td><td>10 %</td><td>4</td><td><b>5</b></td><td>MRP, PLM y Calidad en la misma suscripción de Odoo.</td></tr>
+<tr><td rowspan="3"><span class="cat2">Técnico</span></td><td>Despliegue en la nube y disponibilidad</td><td>8 %</td><td><b>5</b></td><td>4</td><td>SaaS en Azure con SLA del 99,9 % frente a Odoo.sh.</td></tr>
+<tr><td>Facilidad de personalización</td><td>9 %</td><td>4</td><td><b>5</b></td><td>Studio sin código + Python + OCA frente a extensiones AL.</td></tr>
+<tr><td>Integración con Office, correo y BI</td><td>8 %</td><td><b>5</b></td><td>4</td><td>Integración nativa con Microsoft 365 y Power BI.</td></tr>
+<tr><td rowspan="3"><span class="cat3">Económico</span></td><td>Licencias a 3 años (23 usuarios)</td><td>10 %</td><td>2</td><td><b>4</b></td><td>≈ 51.000 € frente a ≈ 31.000 € (orientativo).</td></tr>
+<tr><td>Coste de implantación</td><td>10 %</td><td>3</td><td><b>4</b></td><td>Menos apps de terceros y desarrollos en Odoo.</td></tr>
+<tr><td>Mantenimiento y actualizaciones</td><td>5 %</td><td><b>4</b></td><td>3</td><td>En Odoo hay que migrar los módulos OCA y a medida en cada versión.</td></tr>
+<tr><td rowspan="3"><span class="cat4">Proveedor</span></td><td>Solvencia del fabricante</td><td>5 %</td><td><b>5</b></td><td>4</td><td>Microsoft frente a Odoo S.A.</td></tr>
+<tr><td>Partners cerca de Castelló / València</td><td>5 %</td><td>4</td><td><b>5</b></td><td>Red amplia de partners de Odoo y comunidad OCA activa.</td></tr>
+<tr><td>Usabilidad y curva de aprendizaje</td><td>5 %</td><td>4</td><td><b>5</b></td><td>Más sencillo para usuarios que hoy trabajan con Excel.</td></tr>
+<tr class="tot"><td colspan="2">Total ponderado</td><td>100 %</td><td>3,91</td><td><b>4,32</b></td><td>Subtotales Ms BC / Odoo: funcional 1,40 / 1,58 · técnico 1,16 / 1,09 · económico 0,70 / 0,95 · proveedor 0,65 / 0,70.</td></tr>
+</table></div>
+
+<h3 class="sub">Por qué recomendamos Odoo</h3>
+<div class="g3">
+<div class="card"><h4>Resuelve los problemas más graves</h4><p>P1 con el portal, P3 con la reserva FEFO y el código de barras, y P5 con las notificaciones y los tableros, todo estándar.</p></div>
+<div class="card"><h4>Coste total menor</h4><p>Unos 20.000 € menos en licencias a 3 años y menos apps de terceros: encaja con crecer sin más personal administrativo.</p></div>
+<div class="card"><h4>Preparado para crecer</h4><p>Fabricación, Compras, Calidad, PLM y Mantenimiento se activan en la misma plataforma, útil para el reactor de Bewat.</p></div>
+<div class="card"><h4>Fácil de usar</h4><p>En las prácticas comprobamos que la interfaz es sencilla para usuarios sin experiencia previa con un ERP.</p></div>
+<div class="card"><h4>Personalización sin código</h4><p>La mayoría de las brechas se cierran con Studio y automatizaciones.</p></div>
+<div class="card"><h4>¿Cuándo elegir Ms BC?</h4><p>Si Servyeco ya trabajara con Microsoft 365 y Power BI y diera más peso a la auditoría y al SLA del fabricante que al coste.</p></div></div>
+<div class="tw mt-24"><table><tr><th>Riesgo asumido</th><th>Mitigación</th></tr>
+<tr><td>Hay que migrar los módulos OCA y a medida en cada versión.</td><td>Desarrollar lo mínimo, priorizar Studio y contratar el mantenimiento con el partner.</td></tr>
+<tr><td>El registro completo de auditoría no es estándar (RNF03).</td><td>Instalar el módulo OCA <em>auditlog</em> desde el inicio.</td></tr>
+<tr><td>Menor integración con Microsoft 365.</td><td>Conector de Outlook/Microsoft 365 para correo y calendario, y exportación a Excel.</td></tr></table></div>
+</div></section>
+
+<section id="gap"><div class="wrap">
+<h2>5. GAP análisis</h2>
+<p class="lead">Revisamos cada requisito sobre Odoo, bajando al detalle de los datos necesarios: si lo soporta, en qué app y menú, y qué tipo de adaptación hace falta cuando no lo cubre el estándar.</p>
+<div class="g4 mt-28">
+<div class="card kpi"><b>13</b><p><span class="badge b-conf">Configuración básica</span> Se parametriza el estándar.</p></div>
+<div class="card kpi"><b>8</b><p><span class="badge b-ejec">Cambio en la ejecución</span> Automatizaciones, Studio o módulos OCA, sin programar.</p></div>
+<div class="card kpi"><b>2</b><p><span class="badge b-dev">Desarrollo a medida</span> Módulo o informe nuevo (Python/QWeb).</p></div>
+<div class="card kpi"><b>3</b><p><span class="badge">No viable</span> Aspectos parciales que se resuelven cambiando el proceso.</p></div></div>
+<div class="filters" id="gf" role="group" aria-label="Filtrar el GAP por tipo de adaptación"><button data-f="" aria-pressed="true">Todos</button><button data-f="conf" aria-pressed="false">Configuración básica</button><button data-f="ejec" aria-pressed="false">Cambio en la ejecución</button><button data-f="dev" aria-pressed="false">Desarrollo a medida</button></div>
+<div class="tw"><table id="gt"></table></div>
+
+<h3 class="sub">Adaptaciones no viables: adaptar el proceso al ERP</h3>
+<div class="tw"><table><tr><th class="id">#</th><th>Aspecto no viable</th><th>Por qué</th><th>Alternativa en el proceso</th></tr>
+<tr><td class="id">A1</td><td>Que los pedidos por WhatsApp, teléfono o correo libre entren solos en el ERP (RF01).</td><td>Interpretar mensajes no estructurados sería caro y poco fiable, y volvería a crear el problema P1.</td><td>Los clientes habituales piden por el portal. Los pedidos por teléfono o WhatsApp los registra Administración directamente como presupuesto en Odoo y el cliente lo confirma con el enlace de firma. Objetivo: más del 70 % de los pedidos por el portal en un año.</td></tr>
+<tr><td class="id">A2</td><td>Integración propia con el servicio web de FACe (RF11), si no se aprueba el módulo OCA.</td><td>Un desarrollo a medida sería caro para el bajo volumen de facturas a la administración.</td><td>Odoo genera la factura Facturae firmada y Contabilidad la sube a FACe; una actividad recuerda subirla y anotar el nº de registro.</td></tr>
+<tr><td class="id">A3</td><td>Garantía contractual de respuesta en menos de 2 s (RNF02).</td><td>En SaaS el fabricante no firma tiempos de respuesta por consulta.</td><td>Pasa a ser un criterio de aceptación de las pruebas de rendimiento; si no se cumple, se amplían los <em>workers</em> de Odoo.sh.</td></tr></table></div>
+</div></section>
+
+<section id="param" class="alt"><div class="wrap">
+<h2>6. Propuesta de parametrización básica</h2>
+<p class="lead">Odoo Enterprise (versión estable vigente), plan Custom, en Odoo.sh con entornos de producción, staging y desarrollo.</p>
+<div class="card mt-28"><h4>Apps y módulos de la fase 1</h4><p><span class="pill">Ventas</span><span class="pill">Sitio web / Comercio electrónico B2B</span><span class="pill">Inventario</span><span class="pill">Código de barras</span><span class="pill">Calidad</span><span class="pill">Contabilidad</span><span class="pill">Documentos</span><span class="pill">Tableros</span><span class="pill">Studio</span><span class="pill">OCA: l10n_es_facturae_face</span><span class="pill">OCA: account_statement_import_es_n43</span><span class="pill">OCA: auditlog</span></p></div>
+<div class="g2 mt-24">
+<div class="card"><h4>Empresa y localización</h4><ul class="list"><li>Servyeco, NIF, Burriana, EUR, castellano y valenciano.</li><li>Paquete fiscal España – PGC PYMEs 2008, IVA 21 % / 10 % / exento y posiciones fiscales.</li><li>SII o VeriFactu y certificado digital para Facturae.</li></ul></div>
+<div class="card"><h4>Datos maestros</h4><ul class="list"><li><b>Productos:</b> almacenables, seguimiento por lote, fechas de caducidad, UdM kg / l / IBC / bidón, categorías con FEFO, campos Nº ONU, Clase ADR y Frases H/P, y ficha SDS en Documentos.</li><li><b>Clientes:</b> NIF, condiciones de pago, lista de precios, acceso al portal y, para la administración pública, los códigos DIR3.</li></ul></div>
+<div class="card"><h4>Ventas</h4><ul class="list"><li>Secuencia SO/AAAA/nnnn y bloqueo de los pedidos confirmados.</li><li>Firma en línea para confirmar presupuestos desde el portal.</li><li>Facturación por cantidades entregadas.</li><li>Plantillas: confirmación, retraso con nueva fecha y expedición.</li><li>Automatización de pedidos duplicados (48 h).</li></ul></div>
+<div class="card"><h4>Inventario y calidad</h4><ul class="list"><li>Ubicaciones WH/Cuarentena → WH/Stock → WH/Expediciones.</li><li>Entregas en 2 pasos; reserva al confirmar y retirada FEFO.</li><li>Punto de control «Análisis de lote» (pasa / falla, con el certificado adjunto) asignado al laboratorio.</li><li>Estado del lote con Studio y traslado automático según el resultado.</li><li>Albarán con lote, caducidad y ADR; códigos de barras GS1.</li></ul></div>
+<div class="card"><h4>Contabilidad y cobros</h4><ul class="list"><li>Diarios: Ventas, Rectificativas, Banco (uno por IBAN) y Varios.</li><li>Albarán validado → factura creada y validada → envío por correo o Facturae.</li><li>Sincronización bancaria o importación de la Norma 43, con modelos de conciliación por referencia e importe.</li></ul></div>
+<div class="card"><h4>Flujo y cuadro de mando</h4><ul class="list"><li>Actividades con plazo: validar pedido 4 h, verificar lote 24 h, expedir 48 h, reclamar impago 3 días; con escalado al vencer.</li><li>Tablero «Dirección» con los 4 indicadores del TO-BE.</li></ul></div></div>
+
+<div class="g2 mt-24">
+<div><h3 class="sub mt-8">Usuarios y permisos</h3><div class="tw"><table><tr><th>Departamento</th><th>Usuarios</th><th>Permisos</th></tr>
+<tr><td>Comercial</td><td>6</td><td>Ventas: usuario (sus documentos); Inventario: lectura</td></tr>
+<tr><td>Administración y finanzas</td><td>5</td><td>Ventas: administrador; Contabilidad: contable</td></tr>
+<tr><td>Logística y almacén</td><td>6</td><td>Inventario: usuario; Código de barras</td></tr>
+<tr><td>Laboratorio de calidad</td><td>3</td><td>Calidad: usuario; Inventario: lotes y cuarentena</td></tr>
+<tr><td>Dirección</td><td>3</td><td>Tableros; lectura de todas las apps</td></tr></table></div></div>
+<div><h3 class="sub mt-8">Niveles de seguimiento de cobros</h3><div class="tw"><table><tr><th>Nivel</th><th>Día</th><th>Acción</th></tr>
+<tr><td>1</td><td>−7</td><td>Recordatorio amistoso por correo</td></tr>
+<tr><td>2</td><td>0</td><td>Correo el día del vencimiento</td></tr>
+<tr><td>3</td><td>+3</td><td>Reclamación + llamada de Administración</td></tr>
+<tr><td>4</td><td>+15</td><td>Carta formal + aviso al comercial</td></tr>
+<tr><td>5</td><td>+30</td><td>Bloqueo de nuevos pedidos y aviso a Dirección</td></tr></table></div></div></div>
+
+<h3 class="sub">Migración de datos</h3>
+<div class="tw"><table><tr><th class="id">#</th><th>Entidad</th><th>Origen</th><th>Comprobación</th></tr>
+<tr><td class="id">1</td><td>Plan contable y saldos iniciales</td><td>Contabilidad actual</td><td>Cuadre del balance</td></tr>
+<tr><td class="id">2</td><td>Clientes y contactos (con DIR3)</td><td>Excel / correo</td><td>Sin NIF duplicados</td></tr>
+<tr><td class="id">3</td><td>Productos y categorías</td><td>Excel</td><td>UdM y seguimiento por lote</td></tr>
+<tr><td class="id">4</td><td>Lotes (nº, caducidad, estado, certificado)</td><td>Excel de laboratorio</td><td>Cada lote con su certificado</td></tr>
+<tr><td class="id">5</td><td>Stock inicial por lote y ubicación</td><td>Inventario físico al cierre</td><td>Coincide con el recuento</td></tr>
+<tr><td class="id">6</td><td>Facturas pendientes de cobro</td><td>Contabilidad actual</td><td>Cuadre con el saldo de clientes</td></tr></table></div>
+<p class="mut src mt-16">Los precios de licencias e implantación son orientativos y se tienen que confirmar con las ofertas formales de los implantadores.</p>
+</div></section>
+
+<section id="fases"><div class="wrap">
+<h2>Hoja de ruta del proyecto</h2><p class="lead">Esta web crecerá con cada entrega. Estado actual: situación actual, análisis, proceso mejorado, requisitos y selección del ERP completados; el siguiente paso es la implantación.</p>
 <div class="road mt-28">
 <div class="rd done"><h4>1. Situación actual</h4><p class="mut">Empresa cliente, proceso order-to-cash y análisis AS-IS.</p></div>
 <div class="rd done"><h4>2. Requisitos</h4><p class="mut">Requisitos funcionales y no funcionales.</p></div>
-<div class="rd"><h4>3. Selección del ERP</h4><p class="mut">Próximamente</p></div>
+<div class="rd done"><h4>3. Selección del ERP</h4><p class="mut">Odoo, con GAP análisis y parametrización básica.</p></div>
 <div class="rd done"><h4>4. Proceso mejorado</h4><p class="mut">Modelo TO-BE con las mejoras M1–M10.</p></div>
 <div class="rd"><h4>5. Implantación</h4><p class="mut">Próximamente</p></div></div>
 </div></section>
